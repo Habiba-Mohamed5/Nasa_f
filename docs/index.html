@@ -479,19 +479,38 @@ html[dir="rtl"] .sim-choice-btn:hover:not(:disabled){transform:translateX(-3px)}
 
 
 /* ================= IMMERSIVE 3D PLANETARY WORLD CSS ================= */
-.planet-world-section{position:relative;margin:12px 0 36px;width:100%}
-.planet-header-bar{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:14px;margin-bottom:14px}
+.planet-world-section{
+  position:relative;
+  margin:16px 0 36px;
+  width:100%;
+  scroll-margin-top:90px;
+}
+.planet-header-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-bottom:14px;
+}
 .planet-viewport{
   position:relative;
   width:100%;
-  height:clamp(520px,64vh,740px);
+  height:clamp(520px,65vh,760px);
   border-radius:24px;
   overflow:hidden;
-  border:2px solid rgba(69,224,255,.5);
-  background:radial-gradient(ellipse at 50% 20%, #081126 0%, #02040a 80%, #000104 100%);
-  box-shadow:0 24px 80px rgba(0,0,0,.95), 0 0 50px rgba(69,224,255,.25);
+  border:2px solid rgba(255,138,61,.55);
+  background:radial-gradient(ellipse at 50% 30%, #1a0803 0%, #080302 60%, #020101 100%);
+  box-shadow:0 24px 80px rgba(0,0,0,.95), 0 0 50px rgba(255,110,40,.2);
 }
-#planet-three-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+#planet-three-canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block;
+  cursor:grab;
+}
 #planet-three-canvas:active{cursor:grabbing}
 
 /* Top HUD Controls */
@@ -505,40 +524,40 @@ html[dir="rtl"] .sim-choice-btn:hover:not(:disabled){transform:translateX(-3px)}
   align-items:center;
   gap:12px;
   flex-wrap:wrap;
-  z-index:15;
+  z-index:25;
   pointer-events:none;
 }
 .planet-hud-top > *{pointer-events:auto}
 .planet-selector-group{
   display:inline-flex;
-  gap:8px;
-  background:rgba(6,14,34,.94);
+  gap:6px;
+  background:rgba(18,8,5,.94);
   padding:6px;
   border-radius:14px;
-  border:1.5px solid rgba(130,170,255,.5);
+  border:1.5px solid rgba(255,138,61,.5);
   backdrop-filter:blur(16px);
   box-shadow:0 8px 32px rgba(0,0,0,.7);
 }
 .p-sel-btn{
-  padding:9px 18px;
+  padding:8px 16px;
   border-radius:10px;
-  font:700 13.5px var(--font-body);
+  font:700 13px var(--font-body);
   border:1.5px solid transparent;
   background:transparent;
-  color:#b8cbef;
+  color:#deb8a0;
   cursor:pointer;
-  transition:all .2s cubic-bezier(.16,1,.3,1);
+  transition:all .2s;
   display:inline-flex;
   align-items:center;
   gap:8px;
 }
-.p-sel-btn:hover{color:#ffffff;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2)}
+.p-sel-btn:hover{color:#ffffff;background:rgba(255,255,255,.1)}
 .p-sel-btn.active{
-  background:linear-gradient(135deg,rgba(69,224,255,.35),rgba(106,168,255,.4));
-  border-color:#45e0ff;
+  background:linear-gradient(135deg,rgba(255,138,61,.4),rgba(255,80,30,.45));
+  border-color:#ff8a3d;
   color:#ffffff;
-  box-shadow:0 0 20px rgba(69,224,255,.5);
-  text-shadow:0 0 10px rgba(69,224,255,.8);
+  box-shadow:0 0 18px rgba(255,138,61,.5);
+  text-shadow:0 0 10px rgba(255,138,61,.7);
 }
 
 /* Perspective Selector Bar */
@@ -552,43 +571,42 @@ html[dir="rtl"] .sim-choice-btn:hover:not(:disabled){transform:translateX(-3px)}
   align-items:center;
   gap:12px;
   flex-wrap:wrap;
-  z-index:15;
+  z-index:25;
   pointer-events:none;
 }
 .planet-hud-bottom > *{pointer-events:auto}
 .persp-selector-group{
   display:inline-flex;
   gap:6px;
-  background:rgba(6,14,34,.94);
+  background:rgba(18,8,5,.94);
   padding:6px;
   border-radius:14px;
-  border:1.5px solid rgba(130,170,255,.5);
+  border:1.5px solid rgba(255,138,61,.5);
   backdrop-filter:blur(16px);
   box-shadow:0 8px 32px rgba(0,0,0,.7);
   overflow-x:auto;
   max-width:100%;
 }
 .persp-btn{
-  padding:9px 16px;
+  padding:8px 15px;
   border-radius:10px;
-  font:700 13px var(--font-body);
+  font:700 12.5px var(--font-body);
   border:1.5px solid transparent;
   background:transparent;
-  color:#c8d7f7;
+  color:#deb8a0;
   cursor:pointer;
-  transition:all .2s cubic-bezier(.16,1,.3,1);
+  transition:all .2s;
   white-space:nowrap;
   display:inline-flex;
   align-items:center;
   gap:8px;
 }
-.persp-btn:hover{color:#ffffff;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.2)}
+.persp-btn:hover{color:#ffffff;background:rgba(255,255,255,.1)}
 .persp-btn.active{
-  background:linear-gradient(135deg,rgba(255,138,61,.4),rgba(255,95,46,.45));
-  border-color:#ff8a3d;
+  background:linear-gradient(135deg,rgba(255,110,40,.45),rgba(235,60,20,.5));
+  border-color:#ff7733;
   color:#ffffff;
-  box-shadow:0 0 20px rgba(255,138,61,.55);
-  text-shadow:0 0 12px rgba(255,138,61,.8);
+  box-shadow:0 0 18px rgba(255,110,40,.55);
 }
 
 /* Telemetry Card in Viewport */
@@ -596,17 +614,17 @@ html[dir="rtl"] .sim-choice-btn:hover:not(:disabled){transform:translateX(-3px)}
   position:absolute;
   top:80px;
   left:20px;
-  background:rgba(4,10,28,.92);
-  border:1.5px solid rgba(69,224,255,.45);
+  background:rgba(16,7,4,.92);
+  border:1.5px solid rgba(255,138,61,.45);
   border-radius:14px;
-  padding:15px 20px;
-  font:600 12.5px var(--font-mono);
-  color:#a5bee8;
+  padding:14px 18px;
+  font:600 12px var(--font-mono);
+  color:#e0b299;
   backdrop-filter:blur(16px);
   pointer-events:none;
-  z-index:12;
+  z-index:20;
   display:grid;
-  gap:6px;
+  gap:5px;
   box-shadow:0 14px 40px rgba(0,0,0,.75);
 }
 .planet-live-telemetry b{color:#ffffff;letter-spacing:.02em}
@@ -614,43 +632,39 @@ html[dir="rtl"] .sim-choice-btn:hover:not(:disabled){transform:translateX(-3px)}
 
 /* Action Buttons */
 .p-action-btn{
-  padding:9px 16px;
+  padding:8px 15px;
   border-radius:10px;
-  font:700 13px var(--font-mono);
-  background:rgba(6,14,34,.94);
-  border:1.5px solid rgba(130,170,255,.5);
-  color:#e9eefb;
+  font:700 12.5px var(--font-mono);
+  background:rgba(18,8,5,.94);
+  border:1.5px solid rgba(255,138,61,.5);
+  color:#f2e6dc;
   cursor:pointer;
   backdrop-filter:blur(16px);
   transition:all .2s;
   display:inline-flex;
   align-items:center;
   gap:8px;
-  box-shadow:0 4px 18px rgba(0,0,0,.5);
 }
 .p-action-btn:hover{
-  border-color:#45e0ff;
+  border-color:#ff9e59;
   color:#ffffff;
-  background:rgba(69,224,255,.18);
-  box-shadow:0 0 16px rgba(69,224,255,.4);
+  background:rgba(255,138,61,.2);
 }
 .p-action-btn.active{
-  background:rgba(255,95,46,.25);
-  border-color:#ff5f2e;
-  color:#ff9e59;
-  box-shadow:0 0 20px rgba(255,95,46,.5);
+  background:rgba(255,75,30,.3);
+  border-color:#ff5522;
+  color:#ffaa77;
 }
 
 /* Hint pill */
 .p-hint-pill{
-  background:rgba(6,14,34,.92);
-  border:1.5px solid rgba(130,170,255,.4);
-  color:#c5d5f6;
+  background:rgba(18,8,5,.92);
+  border:1.5px solid rgba(255,138,61,.4);
+  color:#e8c6b0;
   border-radius:999px;
-  padding:8px 16px;
-  font:600 12.5px var(--font-body);
+  padding:7px 15px;
+  font:600 12px var(--font-body);
   backdrop-filter:blur(16px);
-  box-shadow:0 6px 20px rgba(0,0,0,.6);
   display:inline-flex;
   align-items:center;
   gap:8px;
@@ -2872,7 +2886,7 @@ let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(drawAll,
 
 /* ================= 3D PLANETARY WORLD ENGINE (THREE.JS) ================= */
 (function(){
-  console.log('[Planetary 3D] Launching Mars & Jupiter High-Detail Photorealistic Engine...');
+  console.log('[Planetary 3D] Launching Photorealistic Mars & Jupiter World...');
   if(typeof THREE === 'undefined') return;
   const canvas = document.getElementById('planet-three-canvas');
   const viewportBox = document.getElementById('planet-viewport-box');
@@ -2880,42 +2894,42 @@ let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(drawAll,
 
   const isAr = () => (document.documentElement.lang === 'ar' || (typeof window.LANG !== 'undefined' && window.LANG === 'ar'));
 
-  // Scene setup
+  // Scene setup - Gentle atmospheric haze
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x3e180c, 0.0022); // Warm Martian atmospheric haze
+  scene.fog = new THREE.FogExp2(0x281008, 0.0016);
 
   let w = canvas.clientWidth || viewportBox.clientWidth || 960;
   let h = canvas.clientHeight || viewportBox.clientHeight || 580;
 
-  const camera = new THREE.PerspectiveCamera(46, w / h, 0.1, 1500);
+  const camera = new THREE.PerspectiveCamera(45, w / h, 0.1, 1600);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setSize(w, h);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.35;
+  renderer.toneMappingExposure = 1.05; // Balanced exposure, no blown-out yellow
 
-  // --- LIGHTING ---
-  // Mars Sun: Warm brilliant solar light
-  const sunLight = new THREE.DirectionalLight(0xffebd6, 3.8);
-  sunLight.position.set(70, 90, 55);
+  // --- BALANCED LIGHTING ---
+  // Warm Martian Sun
+  const sunLight = new THREE.DirectionalLight(0xffeedd, 2.6);
+  sunLight.position.set(50, 70, 45);
   sunLight.castShadow = true;
   sunLight.shadow.mapSize.width = 2048;
   sunLight.shadow.mapSize.height = 2048;
-  sunLight.shadow.bias = -0.0004;
+  sunLight.shadow.bias = -0.0003;
   scene.add(sunLight);
 
-  // Martian Atmospheric Ambient Light (Warm ochre/peach)
-  const hemiLight = new THREE.HemisphereLight(0xff9e59, 0x4a2412, 1.9);
+  // Atmospheric Sky Light (Warm ochre sky, dark basalt ground)
+  const hemiLight = new THREE.HemisphereLight(0xe88a55, 0x2a1005, 1.1);
   scene.add(hemiLight);
 
-  // Deep space fill light
-  const fillLight = new THREE.DirectionalLight(0x5a7ca8, 1.2);
-  fillLight.position.set(-65, 45, -55);
+  // Fill Light from shadows
+  const fillLight = new THREE.DirectionalLight(0x456080, 0.7);
+  fillLight.position.set(-50, 35, -45);
   scene.add(fillLight);
 
-  // Root Groups
+  // Scene Root Groups
   const worldGroup = new THREE.Group();
   scene.add(worldGroup);
 
@@ -2928,99 +2942,108 @@ let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(drawAll,
   const astronautGroup = new THREE.Group();
   worldGroup.add(astronautGroup);
 
-  // DEFAULT STATE: Mars, with active burning fire!
+  // DEFAULT STATE: Mars, active burning fire, clear panoramic view!
   let currentPlanet = 'mars';
   let currentPersp = 'astronaut';
-  let isBurning = true; // Actively burning on load with visible fire!
+  let isBurning = true;
 
-  // --- PROCEDURAL PLANETARY TEXTURES ---
+  // --- AUTHENTIC PROCEDURAL PLANETARY TEXTURES ---
   function createPlanetTexture(type){
     const cv = document.createElement('canvas');
     cv.width = 1024; cv.height = 1024;
     const cx = cv.getContext('2d');
 
     if(type === 'mars'){
-      // Rich Martian terracotta & burnt ochre base
-      const grad = cx.createLinearGradient(0, 0, 1024, 1024);
-      grad.addColorStop(0, '#be431b');
-      grad.addColorStop(0.5, '#db6432');
-      grad.addColorStop(1, '#962e0f');
-      cx.fillStyle = grad;
+      // NASA Mars Exploration Palette: Rich rusty iron-oxide red
+      cx.fillStyle = '#7a2c16';
       cx.fillRect(0, 0, 1024, 1024);
 
-      // Martian sand dunes and ridges
-      cx.strokeStyle = 'rgba(70,18,6,0.35)'; cx.lineWidth = 6;
-      for(let y = 50; y < 1024; y += 75){
+      // Fine organic grain & sand variation
+      const imgData = cx.getImageData(0, 0, 1024, 1024);
+      const data = imgData.data;
+      for(let i = 0; i < data.length; i += 4){
+        const noise = (Math.random() - 0.5) * 36;
+        data[i]     = Math.min(255, Math.max(0, 122 + noise * 1.1)); // R
+        data[i + 1] = Math.min(255, Math.max(0, 44  + noise * 0.7)); // G
+        data[i + 2] = Math.min(255, Math.max(0, 22  + noise * 0.4)); // B
+      }
+      cx.putImageData(imgData, 0, 0);
+
+      // Subtle natural sand ripples
+      cx.lineWidth = 2.5;
+      for(let y = 0; y < 1024; y += 16){
+        cx.strokeStyle = (y % 32 === 0) ? 'rgba(50, 15, 6, 0.3)' : 'rgba(180, 85, 45, 0.22)';
         cx.beginPath();
         cx.moveTo(0, y);
-        cx.bezierCurveTo(300, y + 35, 700, y - 40, 1024, y + 20);
+        for(let x = 0; x <= 1024; x += 64){
+          const offset = Math.sin(x * 0.02 + y * 0.04) * 4;
+          cx.lineTo(x, y + offset);
+        }
         cx.stroke();
       }
 
-      // Craters and iron oxide basalt rocks
-      for(let i = 0; i < 950; i++){
-        const x = Math.random() * 1024, y = Math.random() * 1024, r = 2 + Math.random() * 26;
-        cx.fillStyle = Math.random() > 0.4 ? 'rgba(75,18,8,0.7)' : 'rgba(255,175,120,0.55)';
-        cx.beginPath(); cx.arc(x, y, r, 0, 6.28); cx.fill();
-      }
-
-      // Rover wheel tracks curving through the Martian red dunes
-      cx.strokeStyle = 'rgba(60,14,5,0.6)'; cx.lineWidth = 5;
-      cx.beginPath(); cx.moveTo(390, 0); cx.bezierCurveTo(440, 400, 610, 700, 520, 1024); cx.stroke();
-      cx.beginPath(); cx.moveTo(415, 0); cx.bezierCurveTo(465, 400, 635, 700, 545, 1024); cx.stroke();
+      // Rover tire tracks curving towards the base
+      cx.strokeStyle = 'rgba(35, 10, 4, 0.5)';
+      cx.lineWidth = 5;
+      cx.beginPath(); cx.moveTo(370, 0); cx.bezierCurveTo(420, 400, 600, 700, 500, 1024); cx.stroke();
+      cx.beginPath(); cx.moveTo(395, 0); cx.bezierCurveTo(445, 400, 625, 700, 525, 1024); cx.stroke();
     } else if(type === 'jupiter_moon'){
-      // Icy Jovian moon (Europa / Callisto) with fractures & sulfur streaks
-      cx.fillStyle = '#c5b8a5'; cx.fillRect(0, 0, 1024, 1024);
-      for(let i = 0; i < 60; i++){
-        cx.strokeStyle = Math.random() > 0.5 ? 'rgba(140,75,35,0.65)' : 'rgba(230,240,255,0.7)';
-        cx.lineWidth = 2 + Math.random() * 5;
+      // Jovian Europa Ice & Rust fractures
+      cx.fillStyle = '#b8aa98';
+      cx.fillRect(0, 0, 1024, 1024);
+      for(let i = 0; i < 70; i++){
+        cx.strokeStyle = Math.random() > 0.5 ? 'rgba(120,60,25,0.6)' : 'rgba(220,230,245,0.7)';
+        cx.lineWidth = 1.5 + Math.random() * 4;
         cx.beginPath();
         cx.moveTo(Math.random() * 1024, Math.random() * 1024);
         cx.lineTo(Math.random() * 1024, Math.random() * 1024);
         cx.stroke();
       }
     } else {
-      // Lunar regolith
-      cx.fillStyle = '#7a8391'; cx.fillRect(0, 0, 1024, 1024);
-      for(let i = 0; i < 900; i++){
-        const x = Math.random() * 1024, y = Math.random() * 1024, r = 1 + Math.random() * 28;
-        cx.fillStyle = Math.random() > 0.45 ? 'rgba(30,34,42,0.6)' : 'rgba(235,242,252,0.5)';
-        cx.beginPath(); cx.arc(x, y, r, 0, 6.28); cx.fill();
+      // Lunar Regolith
+      cx.fillStyle = '#6b7280';
+      cx.fillRect(0, 0, 1024, 1024);
+      const imgData = cx.getImageData(0, 0, 1024, 1024);
+      const data = imgData.data;
+      for(let i = 0; i < data.length; i += 4){
+        const noise = (Math.random() - 0.5) * 32;
+        data[i] = data[i+1] = data[i+2] = Math.min(255, Math.max(0, 108 + noise));
       }
+      cx.putImageData(imgData, 0, 0);
     }
+
     const tex = new THREE.CanvasTexture(cv);
     tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.RepeatWrapping;
-    tex.repeat.set(2, 2);
+    tex.repeat.set(4, 4);
     return tex;
   }
 
-  // --- PROCEDURAL JUPITER TEXTURE (GAS GIANT CLOUD BELTS & GREAT RED SPOT) ---
+  // --- PROCEDURAL JUPITER TEXTURE WITH CLOUD BELTS & GREAT RED SPOT ---
   function createJupiterTexture(){
     const cv = document.createElement('canvas');
     cv.width = 1024; cv.height = 512;
     const cx = cv.getContext('2d');
 
-    // Horizontal Jovian cloud bands
-    const gradient = cx.createLinearGradient(0, 0, 0, 512);
-    gradient.addColorStop(0.00, '#422516');
-    gradient.addColorStop(0.12, '#8b5a38');
-    gradient.addColorStop(0.24, '#deb892');
-    gradient.addColorStop(0.35, '#994f26'); // North equatorial belt
-    gradient.addColorStop(0.48, '#f5e4cd'); // Equatorial zone
-    gradient.addColorStop(0.56, '#a84c20'); // South equatorial belt
-    gradient.addColorStop(0.68, '#e5c29a');
-    gradient.addColorStop(0.82, '#854b28');
-    gradient.addColorStop(1.00, '#382012');
-    cx.fillStyle = gradient;
+    const grad = cx.createLinearGradient(0, 0, 0, 512);
+    grad.addColorStop(0.00, '#381e10');
+    grad.addColorStop(0.12, '#7a4e30');
+    grad.addColorStop(0.24, '#c8a480');
+    grad.addColorStop(0.35, '#85421c'); // North equatorial belt
+    grad.addColorStop(0.48, '#ecdac0'); // Equatorial zone
+    grad.addColorStop(0.56, '#964219'); // South equatorial belt
+    grad.addColorStop(0.68, '#cca882');
+    grad.addColorStop(0.82, '#723e1e');
+    grad.addColorStop(1.00, '#30180a');
+    cx.fillStyle = grad;
     cx.fillRect(0, 0, 1024, 512);
 
-    // Turbulent wave vortices across belts
+    // Turbulent vortices
     for(let y = 0; y < 512; y += 4){
-      cx.fillStyle = (y % 8 === 0) ? 'rgba(255,235,210,0.22)' : 'rgba(110,35,10,0.22)';
+      cx.fillStyle = (y % 8 === 0) ? 'rgba(255,230,200,0.18)' : 'rgba(90,30,10,0.18)';
       cx.beginPath();
       cx.moveTo(0, y);
       for(let x = 0; x <= 1024; x += 32){
-        const wave = Math.sin(x * 0.02 + y * 0.1) * 3.8 + Math.cos(x * 0.05) * 2.2;
+        const wave = Math.sin(x * 0.02 + y * 0.1) * 3.5 + Math.cos(x * 0.05) * 2;
         cx.lineTo(x, y + wave);
       }
       cx.lineTo(1024, y + 4);
@@ -3028,207 +3051,212 @@ let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(drawAll,
       cx.fill();
     }
 
-    // Great Red Spot (الرمال الحمراء العاصفة / العاصفة العملاقة)
+    // Great Red Spot
     const spotX = 660, spotY = 295;
     const spotGrad = cx.createRadialGradient(spotX, spotY, 8, spotX, spotY, 55);
-    spotGrad.addColorStop(0, '#bf2b0b');
-    spotGrad.addColorStop(0.55, '#dc5824');
-    spotGrad.addColorStop(0.85, 'rgba(235,165,110,0.85)');
-    spotGrad.addColorStop(1, 'rgba(160,80,40,0)');
+    spotGrad.addColorStop(0, '#a82408');
+    spotGrad.addColorStop(0.55, '#c54c1d');
+    spotGrad.addColorStop(0.85, 'rgba(215,145,95,0.8)');
+    spotGrad.addColorStop(1, 'rgba(140,65,30,0)');
     cx.fillStyle = spotGrad;
     cx.beginPath();
-    cx.ellipse(spotX, spotY, 62, 36, -0.08, 0, 6.28);
+    cx.ellipse(spotX, spotY, 60, 35, -0.08, 0, 6.28);
     cx.fill();
 
     return new THREE.CanvasTexture(cv);
   }
 
-  // --- PROCEDURAL PLANETARY TERRAIN ---
-  const terrainGeo = new THREE.PlaneGeometry(240, 240, 100, 100);
+  // --- VAST PLANETARY TERRAIN (GUARANTEED FLAT AT BASE CAMP) ---
+  const terrainGeo = new THREE.PlaneGeometry(600, 600, 128, 128);
   const pos = terrainGeo.attributes.position;
   for(let i = 0; i < pos.count; i++){
     const x = pos.getX(i), y = pos.getY(i);
-    let z = Math.sin(x * 0.045) * 2.4 + Math.cos(y * 0.045) * 2.4;
-    // Crater 1
-    const d1 = Math.hypot(x - 26, y + 22);
-    if(d1 < 26) z -= Math.cos(d1 / 26 * Math.PI) * 4.6;
-    // Crater 2
-    const d2 = Math.hypot(x + 36, y - 18);
-    if(d2 < 22) z -= Math.cos(d2 / 22 * Math.PI) * 3.6;
-    // Base depression
-    const d3 = Math.hypot(x - 9, y - 16);
-    if(d3 < 9.5) z -= Math.cos(d3 / 9.5 * Math.PI) * 1.6;
-    pos.setZ(i, z);
+    const dist = Math.hypot(x, y);
+
+    // CRITICAL: Base camp zone within radius 26 is GUARANTEED flat at z = 0!
+    // Astronaut, fire rig, and base dome will NEVER be buried or blocked!
+    if(dist < 26){
+      pos.setZ(i, 0);
+    } else {
+      const blend = Math.min(1, (dist - 26) / 16);
+      let z = (Math.sin(x * 0.025) * 2.2 + Math.cos(y * 0.025) * 2.2) * blend;
+      z += (Math.sin(x * 0.05 + y * 0.03) * 1.1) * blend;
+      // Gentle horizon drop off
+      if(dist > 110){
+        z -= Math.pow((dist - 110) * 0.03, 1.6);
+      }
+      pos.setZ(i, z);
+    }
   }
   terrainGeo.computeVertexNormals();
 
   const terrainMat = new THREE.MeshStandardMaterial({
     map: createPlanetTexture('mars'),
-    color: 0xef6c00,
-    roughness: 0.85,
-    metalness: 0.1
+    color: 0xffffff, // Pure white so texture provides exact natural colors
+    roughness: 0.9,
+    metalness: 0.04
   });
   const terrainMesh = new THREE.Mesh(terrainGeo, terrainMat);
   terrainMesh.rotation.x = -Math.PI / 2;
+  terrainMesh.position.set(0, 0, 0);
   terrainMesh.receiveShadow = true;
   worldGroup.add(terrainMesh);
 
-  // --- 3D ROCKS & BASALT BOULDERS ---
+  // --- DETAILED ROCKS & BOULDERS ---
   const rockGeo = new THREE.DodecahedronGeometry(1, 1);
-  const rockMat = new THREE.MeshStandardMaterial({ color: 0x6e351f, roughness: 0.8, metalness: 0.15 });
-  for(let i = 0; i < 52; i++){
+  const rockMat = new THREE.MeshStandardMaterial({ color: 0x5a2312, roughness: 0.85, metalness: 0.1 });
+  for(let i = 0; i < 48; i++){
     const rock = new THREE.Mesh(rockGeo, rockMat);
-    const rx = (Math.random() - 0.5) * 105;
-    const rz = (Math.random() - 0.5) * 105;
-    if(Math.hypot(rx, rz) < 14) continue;
-    rock.position.set(rx, 0.45, rz);
-    const s = 0.5 + Math.random() * 1.8;
-    rock.scale.set(s, s * 0.65, s * 0.9);
+    const angle = Math.random() * 6.28;
+    const r = 16 + Math.random() * 85;
+    rock.position.set(Math.cos(angle) * r, 0.4, Math.sin(angle) * r);
+    const s = 0.6 + Math.random() * 1.6;
+    rock.scale.set(s, s * 0.6, s * 0.85);
     rock.rotation.set(Math.random() * 3, Math.random() * 3, Math.random() * 3);
     rock.castShadow = true; rock.receiveShadow = true;
     worldGroup.add(rock);
   }
 
-  // --- ARTEMIS / MARS HABITAT COMPLEX ---
-  const domeGeo = new THREE.SphereGeometry(6.6, 32, 22, 0, Math.PI * 2, 0, Math.PI / 2);
-  const domeMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.15, metalness: 0.5 });
+  // --- ARTEMIS / MARS HABITAT DOME COMPLEX ---
+  const domeGeo = new THREE.SphereGeometry(6.5, 32, 22, 0, Math.PI * 2, 0, Math.PI / 2);
+  const domeMat = new THREE.MeshStandardMaterial({ color: 0xf5f8fc, roughness: 0.18, metalness: 0.45 });
   const domeMesh = new THREE.Mesh(domeGeo, domeMat);
-  domeMesh.position.set(-7, 0, -6);
+  domeMesh.position.set(-6.5, 0, -4.5);
   domeMesh.castShadow = true; domeMesh.receiveShadow = true;
   habGroup.add(domeMesh);
 
-  // Glowing Cyan Observation Window Ring
+  // Glowing Cyan Window Strip
   const ringGeo = new THREE.TorusGeometry(4.2, 0.18, 12, 32);
-  const ringMat = new THREE.MeshStandardMaterial({ color: 0x45e0ff, emissive: 0x45e0ff, emissiveIntensity: 1.5 });
+  const ringMat = new THREE.MeshStandardMaterial({ color: 0x45e0ff, emissive: 0x45e0ff, emissiveIntensity: 1.4 });
   const ringMesh = new THREE.Mesh(ringGeo, ringMat);
   ringMesh.rotation.x = Math.PI / 2;
-  ringMesh.position.set(-7, 3.2, -6);
+  ringMesh.position.set(-6.5, 3.2, -4.5);
   habGroup.add(ringMesh);
 
-  const domeGlow = new THREE.PointLight(0x45e0ff, 3.2, 35);
-  domeGlow.position.set(-7, 3.5, -6);
+  const domeGlow = new THREE.PointLight(0x45e0ff, 2.5, 28);
+  domeGlow.position.set(-6.5, 3.5, -4.5);
   habGroup.add(domeGlow);
 
-  // Airlock Module Tunnel
-  const airlockGeo = new THREE.CylinderGeometry(1.65, 1.65, 5.5, 20);
-  const airlockMat = new THREE.MeshStandardMaterial({ color: 0xd8dfe6, metalness: 0.72, roughness: 0.22 });
+  // Airlock Module
+  const airlockGeo = new THREE.CylinderGeometry(1.6, 1.6, 5.0, 20);
+  const airlockMat = new THREE.MeshStandardMaterial({ color: 0xd0d8e2, metalness: 0.7, roughness: 0.25 });
   const airlockMesh = new THREE.Mesh(airlockGeo, airlockMat);
   airlockMesh.rotation.z = Math.PI / 2;
-  airlockMesh.position.set(-1.2, 1.65, -6);
+  airlockMesh.position.set(-1.2, 1.6, -4.5);
   airlockMesh.castShadow = true;
   habGroup.add(airlockMesh);
 
-  // Docking Hatch Ring
-  const hatchGeo = new THREE.TorusGeometry(1.5, 0.22, 12, 24);
-  const hatchMat = new THREE.MeshStandardMaterial({ color: 0xff8a3d, roughness: 0.25, metalness: 0.4 });
+  // Hatch Ring
+  const hatchGeo = new THREE.TorusGeometry(1.45, 0.2, 12, 24);
+  const hatchMat = new THREE.MeshStandardMaterial({ color: 0xff8a3d, roughness: 0.3 });
   const hatchMesh = new THREE.Mesh(hatchGeo, hatchMat);
   hatchMesh.rotation.y = Math.PI / 2;
-  hatchMesh.position.set(1.5, 1.65, -6);
+  hatchMesh.position.set(1.3, 1.6, -4.5);
   habGroup.add(hatchMesh);
 
   // Solar Array Wing
   const solarPivot = new THREE.Group();
-  solarPivot.position.set(-7, 8.4, -6);
-  const solarGeo = new THREE.BoxGeometry(16, 0.25, 3.6);
+  solarPivot.position.set(-6.5, 8.2, -4.5);
+  const solarGeo = new THREE.BoxGeometry(15, 0.22, 3.4);
   const solarMat = new THREE.MeshStandardMaterial({ color: 0x0f2b5c, roughness: 0.1, metalness: 0.95 });
   const solarMesh = new THREE.Mesh(solarGeo, solarMat);
   solarMesh.castShadow = true;
   solarPivot.add(solarMesh);
   habGroup.add(solarPivot);
 
-  // Communications Antenna Mast & Beacon
-  const mastGeo = new THREE.CylinderGeometry(0.14, 0.3, 10, 8);
+  // Antenna Mast & Beacon
+  const mastGeo = new THREE.CylinderGeometry(0.12, 0.26, 9.5, 8);
   const mastMesh = new THREE.Mesh(mastGeo, airlockMat);
-  mastMesh.position.set(-14.5, 5, -4);
+  mastMesh.position.set(-13.5, 4.8, -3.5);
   habGroup.add(mastMesh);
 
-  const beaconLight = new THREE.PointLight(0xff2222, 3.0, 24);
-  beaconLight.position.set(-14.5, 10.2, -4);
+  const beaconLight = new THREE.PointLight(0xff2222, 2.8, 22);
+  beaconLight.position.set(-13.5, 9.6, -3.5);
   habGroup.add(beaconLight);
 
-  // --- 3D ASTRONAUT ON THE SURFACE ---
+  // --- 3D ASTRONAUT STANDING ON THE SURFACE ---
   const suitMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.25, metalness: 0.1 });
   const visorMat = new THREE.MeshStandardMaterial({ color: 0xffb703, metalness: 0.98, roughness: 0.03 });
-  const packMat = new THREE.MeshStandardMaterial({ color: 0x8fa0b5, roughness: 0.35 });
+  const packMat = new THREE.MeshStandardMaterial({ color: 0x8a9bb0, roughness: 0.35 });
 
   const astroTorso = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.32, 0.95, 12), suitMat);
-  astroTorso.position.set(2.2, 1.38, -1.8);
+  astroTorso.position.set(2.8, 1.38, 1.5);
   astroTorso.castShadow = true;
   astronautGroup.add(astroTorso);
 
   const astroPack = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.78, 0.32), packMat);
-  astroPack.position.set(2.2, 1.42, -2.06);
+  astroPack.position.set(2.8, 1.42, 1.25);
   astronautGroup.add(astroPack);
 
   const astroHelmet = new THREE.Mesh(new THREE.SphereGeometry(0.32, 16, 16), suitMat);
-  astroHelmet.position.set(2.2, 2.0, -1.8);
+  astroHelmet.position.set(2.8, 2.0, 1.5);
   astronautGroup.add(astroHelmet);
 
   const astroVisor = new THREE.Mesh(new THREE.SphereGeometry(0.25, 16, 16, 0, Math.PI, 0, Math.PI), visorMat);
-  astroVisor.position.set(2.2, 2.0, -1.7);
-  astroVisor.rotation.y = -Math.PI / 2;
+  astroVisor.position.set(2.8, 2.0, 1.6);
+  astroVisor.rotation.y = Math.PI / 2;
   astronautGroup.add(astroVisor);
 
   const legGeo = new THREE.CylinderGeometry(0.13, 0.13, 0.9, 8);
-  const legL = new THREE.Mesh(legGeo, suitMat); legL.position.set(2.04, 0.45, -1.8);
-  const legR = new THREE.Mesh(legGeo, suitMat); legR.position.set(2.36, 0.45, -1.8);
+  const legL = new THREE.Mesh(legGeo, suitMat); legL.position.set(2.64, 0.45, 1.5);
+  const legR = new THREE.Mesh(legGeo, suitMat); legR.position.set(2.96, 0.45, 1.5);
   legL.castShadow = true; legR.castShadow = true;
   astronautGroup.add(legL); astronautGroup.add(legR);
 
-  // Mission Flagpole
+  // Mission Flag
   const poleGeo = new THREE.CylinderGeometry(0.04, 0.04, 3.4, 8);
   const pole = new THREE.Mesh(poleGeo, airlockMat);
-  pole.position.set(3.6, 1.7, -1.4);
+  pole.position.set(4.0, 1.7, 1.5);
   astronautGroup.add(pole);
 
-  const flagGeo = new THREE.PlaneGeometry(1.25, 0.8);
+  const flagGeo = new THREE.PlaneGeometry(1.2, 0.75);
   const flagMat = new THREE.MeshStandardMaterial({ color: 0xff5f2e, side: THREE.DoubleSide });
   const flag = new THREE.Mesh(flagGeo, flagMat);
-  flag.position.set(4.25, 2.8, -1.4);
+  flag.position.set(4.6, 2.7, 1.5);
   astronautGroup.add(flag);
 
-  // --- THE COMBUSTION SCIENCE RIG WITH ACTIVE FIRE ---
-  const rigBaseGeo = new THREE.CylinderGeometry(1.85, 2.15, 1.35, 20);
+  // --- COMBUSTION SCIENCE RIG WITH ACTIVE FLAME ---
+  const rigBaseGeo = new THREE.CylinderGeometry(1.8, 2.1, 1.2, 20);
   const rigBaseMat = new THREE.MeshStandardMaterial({ color: 0x1e2735, metalness: 0.85, roughness: 0.2 });
   const rigBase = new THREE.Mesh(rigBaseGeo, rigBaseMat);
-  rigBase.position.set(0, 0.67, 0);
+  rigBase.position.set(0, 0.6, 0);
   rigBase.castShadow = true; rigBase.receiveShadow = true;
   flameRigGroup.add(rigBase);
 
-  // Transparent Quartz Containment Sphere
-  const chamberGlassGeo = new THREE.SphereGeometry(1.68, 32, 32);
+  // Transparent Quartz Glass Sphere
+  const chamberGlassGeo = new THREE.SphereGeometry(1.65, 32, 32);
   const chamberGlassMat = new THREE.MeshPhysicalMaterial({
-    color: 0xaae0ff, transparent: true, opacity: 0.4, roughness: 0.04, transmission: 0.92, thickness: 0.7
+    color: 0x99ddff, transparent: true, opacity: 0.4, roughness: 0.05, transmission: 0.9, thickness: 0.6
   });
   const glassSphere = new THREE.Mesh(chamberGlassGeo, chamberGlassMat);
-  glassSphere.position.set(0, 2.4, 0);
+  glassSphere.position.set(0, 2.3, 0);
   flameRigGroup.add(glassSphere);
 
   // Fuel Droplet
   const dropletGeo = new THREE.SphereGeometry(0.22, 16, 16);
   const dropletMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.3 });
   const dropletMesh = new THREE.Mesh(dropletGeo, dropletMat);
-  dropletMesh.position.set(0, 2.4, 0);
+  dropletMesh.position.set(0, 2.3, 0);
   flameRigGroup.add(dropletMesh);
 
-  // Luminous Burning Flame (Actively Glowing & Flickering!)
+  // Actively Burning Flame Reaction Zone
   const flameGeo = new THREE.SphereGeometry(0.72, 28, 28);
   const flameMat = new THREE.MeshStandardMaterial({
-    color: 0xff8a3d, emissive: 0xff4500, emissiveIntensity: 1.8, transparent: true, opacity: 0.92
+    color: 0xff8a3d, emissive: 0xff4500, emissiveIntensity: 2.0, transparent: true, opacity: 0.92
   });
   const flameMesh = new THREE.Mesh(flameGeo, flameMat);
-  flameMesh.position.set(0, 2.4, 0);
+  flameMesh.position.set(0, 2.3, 0);
   flameRigGroup.add(flameMesh);
 
-  // Dynamic Fire Point Light that illuminates the astronaut and Martian ground!
-  const flameLight = new THREE.PointLight(0xff7722, 4.5, 22);
-  flameLight.position.set(0, 2.4, 0);
+  // Fire Point Light casting real-time glow on astronaut and ground!
+  const flameLight = new THREE.PointLight(0xff6611, 4.2, 20);
+  flameLight.position.set(0, 2.3, 0);
   flameLight.castShadow = true;
   flameRigGroup.add(flameLight);
 
-  // --- CELESTIAL SKY: JUPITER & STARFIELD ---
+  // --- CELESTIAL SKY: JUPITER & STARS ---
   const starGeo = new THREE.BufferGeometry();
-  const starCount = 2800;
+  const starCount = 2600;
   const starPos = new Float32Array(starCount * 3);
   for(let i = 0; i < starCount * 3; i += 3){
     starPos[i] = (Math.random() - 0.5) * 850;
@@ -3241,22 +3269,22 @@ let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(drawAll,
   scene.add(starsMesh);
 
   // Giant Banded Jupiter in the Sky!
-  const jupiterGeo = new THREE.SphereGeometry(22, 48, 48);
+  const jupiterGeo = new THREE.SphereGeometry(20, 48, 48);
   const jupiterMat = new THREE.MeshStandardMaterial({
     map: createJupiterTexture(),
     roughness: 0.65,
     metalness: 0.1
   });
   const jupiterMesh = new THREE.Mesh(jupiterGeo, jupiterMat);
-  jupiterMesh.position.set(-68, 86, -115);
+  jupiterMesh.position.set(-45, 62, -100);
   scene.add(jupiterMesh);
 
-  const jupiterAtmGeo = new THREE.SphereGeometry(22.8, 48, 48);
-  const jupiterAtmMat = new THREE.MeshBasicMaterial({ color: 0xffaa66, transparent: true, opacity: 0.35, side: THREE.BackSide });
+  const jupiterAtmGeo = new THREE.SphereGeometry(20.8, 48, 48);
+  const jupiterAtmMat = new THREE.MeshBasicMaterial({ color: 0xffa055, transparent: true, opacity: 0.35, side: THREE.BackSide });
   const jupiterAtm = new THREE.Mesh(jupiterAtmGeo, jupiterAtmMat);
   jupiterMesh.add(jupiterAtm);
 
-  // Blue Marble Earth (shown in Moon/Orbit mode)
+  // Earth (visible when switching to Moon/Orbit)
   const earthGeo = new THREE.SphereGeometry(12, 36, 36);
   const earthMat = new THREE.MeshStandardMaterial({ color: 0x2196f3, emissive: 0x0d47a1, emissiveIntensity: 0.5, roughness: 0.3 });
   const earthMesh = new THREE.Mesh(earthGeo, earthMat);
@@ -3264,14 +3292,14 @@ let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(drawAll,
   earthMesh.visible = false;
   scene.add(earthMesh);
 
-  // --- CAMERA PERSPECTIVES (FEATURING EPIC PANORAMIC VIEW FROM A DISTANCE) ---
+  // --- 5 BALANCED CAMERA PERSPECTIVES ---
   const PERSPECTIVES = {
-    // EPIC DISTANCE VIEW: Frames the vast Martian planet, the astronaut, and the glowing fire together!
-    astronaut: { pos: new THREE.Vector3(13.5, 6.8, 25.0), lookAt: new THREE.Vector3(0.5, 2.2, -1.0) },
-    orbital:   { pos: new THREE.Vector3(0, 80, 95),       lookAt: new THREE.Vector3(0, 0, 0) },
-    lab:       { pos: new THREE.Vector3(0.55, 2.5, 3.8),  lookAt: new THREE.Vector3(0, 2.4, 0) },
-    flyby:     { pos: new THREE.Vector3(26, 14, 26),      lookAt: new THREE.Vector3(0, 2.2, 0) },
-    free:      { pos: new THREE.Vector3(11, 8.0, 20),     lookAt: new THREE.Vector3(0, 2.2, 0) }
+    // EPIC BALANCED VIEW: Frames the astronaut, burning flame, base camp, and Jupiter!
+    astronaut: { pos: new THREE.Vector3(7.0, 3.8, 14.5), lookAt: new THREE.Vector3(0.5, 1.8, 0.0) },
+    orbital:   { pos: new THREE.Vector3(0, 75, 90),       lookAt: new THREE.Vector3(0, 0, 0) },
+    lab:       { pos: new THREE.Vector3(0.5, 2.4, 3.6),   lookAt: new THREE.Vector3(0, 2.3, 0) },
+    flyby:     { pos: new THREE.Vector3(22, 12, 22),      lookAt: new THREE.Vector3(0, 2.0, 0) },
+    free:      { pos: new THREE.Vector3(8, 5.5, 16),      lookAt: new THREE.Vector3(0, 2.0, 0) }
   };
 
   let targetPos = PERSPECTIVES.astronaut.pos.clone();
@@ -3281,7 +3309,7 @@ let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(drawAll,
 
   // Mouse / Pointer Controls
   let isDragging = false, lastMouseX = 0, lastMouseY = 0;
-  let freeRotY = 0, freeRotX = 0.22, freeDist = 20;
+  let freeRotY = 0, freeRotX = 0.22, freeDist = 16;
 
   canvas.addEventListener('pointerdown', e => {
     isDragging = true; lastMouseX = e.clientX; lastMouseY = e.clientY;
@@ -3326,7 +3354,7 @@ let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(drawAll,
   function updateHintText(){
     const ar = isAr();
     const hints = {
-      astronaut: ar ? '🧑‍🚀 مشهد بانورامي شامل: سطح المريخ، رائد الفضاء، واللهب المشتعل، وكوكب المشتري في الأفق' : '🧑‍🚀 Panoramic View: Martian surface, astronaut, active burning flame & Jupiter on the horizon',
+      astronaut: ar ? '🧑‍🚀 مشهد شامل: سطح المريخ، رائد الفضاء، واللهب المشتعل، وكوكب المشتري في الأفق' : '🧑‍🚀 Panoramic View: Martian surface, astronaut, active burning flame & Jupiter on the horizon',
       orbital:   ar ? '🛰️ المنظور المداري: رؤية شاملة لكروية الكوكب والغلاف الجوي من الفضاء' : '🛰️ Orbital View: panoramic curved planet horizon & atmosphere from space',
       lab:       ar ? '🔬 منظور الحجرة المجهري: فحص دقيق ومقرب لقطرة الوقود وتوهج الشعلة' : '🔬 Lab Macro View: close-up inspection of burning fuel droplet',
       flyby:     ar ? '🚁 طيران سينمائي حر: كاميرا تدور بنعومة متواصلة حول المحطة الفضائية' : '🚁 Drone Flyby: smooth cinematic orbit around the outpost',
@@ -3355,14 +3383,13 @@ let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(drawAll,
     if(planet === 'mars'){
       terrainMesh.visible = true;
       terrainMat.map = createPlanetTexture('mars');
-      terrainMat.color.setHex(0xef6c00);
-      terrainMat.roughness = 0.85;
+      terrainMat.color.setHex(0xffffff);
+      terrainMat.roughness = 0.9;
       terrainMat.needsUpdate = true;
-      sunLight.color.setHex(0xffebd6);
-      hemiLight.color.setHex(0xff9e59);
-      fillLight.color.setHex(0x5a7ca8);
-      scene.fog.color.setHex(0x3e180c);
-      scene.fog.density = 0.0022;
+      sunLight.color.setHex(0xffeedd);
+      hemiLight.color.setHex(0xe88a55);
+      scene.fog.color.setHex(0x281008);
+      scene.fog.density = 0.0016;
       jupiterMesh.visible = true;
       earthMesh.visible = false;
       flameMesh.scale.set(1, 1.6, 1);
@@ -3372,36 +3399,33 @@ let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(drawAll,
     } else if(planet === 'jupiter'){
       terrainMesh.visible = true;
       terrainMat.map = createPlanetTexture('jupiter_moon');
-      terrainMat.color.setHex(0xd0c4b2);
-      terrainMat.roughness = 0.75;
+      terrainMat.color.setHex(0xffffff);
+      terrainMat.roughness = 0.8;
       terrainMat.needsUpdate = true;
       sunLight.color.setHex(0xffeedd);
-      hemiLight.color.setHex(0xddbb99);
-      fillLight.color.setHex(0x8899bb);
-      scene.fog.color.setHex(0x241812);
-      scene.fog.density = 0.0018;
+      hemiLight.color.setHex(0xc49a75);
+      scene.fog.color.setHex(0x18100c);
+      scene.fog.density = 0.0015;
       jupiterMesh.visible = true;
-      jupiterMesh.position.set(-50, 60, -90);
-      jupiterMesh.scale.set(1.4, 1.4, 1.4);
+      jupiterMesh.position.set(-40, 50, -85);
       earthMesh.visible = false;
       flameMesh.scale.set(1, 1.4, 1);
-      if(telemLoc) telemLoc.textContent = ar ? 'الموقع: محطة قمر المشتري (نظام المشتري)' : 'LOCATION: JOVIAN SYSTEM (EUROPA OUTPOST)';
+      if(telemLoc) telemLoc.textContent = ar ? 'الموقع: محطة قمر المشتري (يوروبا)' : 'LOCATION: JOVIAN SYSTEM (EUROPA OUTPOST)';
       if(telemG) telemG.textContent = '0.134 g';
       if(telemAtm) telemAtm.textContent = '0.65 atm (30% O₂)';
     } else if(planet === 'moon'){
       terrainMesh.visible = true;
       terrainMat.map = createPlanetTexture('moon');
       terrainMat.color.setHex(0xffffff);
-      terrainMat.roughness = 0.8;
+      terrainMat.roughness = 0.82;
       terrainMat.needsUpdate = true;
       sunLight.color.setHex(0xffffff);
-      hemiLight.color.setHex(0xffffff);
-      fillLight.color.setHex(0x7da4d9);
+      hemiLight.color.setHex(0xddeeff);
       scene.fog.color.setHex(0x01030a);
       scene.fog.density = 0.0012;
       jupiterMesh.visible = false;
       earthMesh.visible = true;
-      earthMesh.position.set(-60, 80, -100);
+      earthMesh.position.set(-55, 75, -95);
       earthMesh.scale.set(1, 1, 1);
       flameMesh.scale.set(1, 1.25, 1);
       if(telemLoc) telemLoc.textContent = ar ? 'الموقع: قاعدة أرتميس القمرية (القمر)' : 'LOCATION: ARTEMIS BASE CAMP (MOON)';
@@ -3412,8 +3436,8 @@ let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(drawAll,
       terrainMesh.visible = false;
       jupiterMesh.visible = false;
       earthMesh.visible = true;
-      earthMesh.position.set(0, -70, 0);
-      earthMesh.scale.set(6.5, 6.5, 6.5);
+      earthMesh.position.set(0, -68, 0);
+      earthMesh.scale.set(6.2, 6.2, 6.2);
       scene.fog.density = 0.0004;
       flameMesh.scale.set(1, 1, 1);
       if(telemLoc) telemLoc.textContent = ar ? 'الموقع: محطة GATEWAY المدارية' : 'LOCATION: LUNAR GATEWAY / LEO STATION';
@@ -3530,7 +3554,7 @@ let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(drawAll,
     }
 
     // Beacon blink
-    beaconLight.intensity = Math.sin(elapsedTime * 6) > 0.2 ? 3.5 : 0.2;
+    beaconLight.intensity = Math.sin(elapsedTime * 6) > 0.2 ? 3.0 : 0.2;
 
     // Solar panels tracking sun slowly
     solarPivot.rotation.y = Math.sin(elapsedTime * 0.05) * 0.45;
@@ -3539,11 +3563,11 @@ let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(drawAll,
     if(jupiterMesh.visible) jupiterMesh.rotation.y = elapsedTime * 0.015;
     if(earthMesh.visible) earthMesh.rotation.y = elapsedTime * 0.02;
 
-    // Flame physics reaction (Glowing, pulsing and casting light on astronaut and ground!)
+    // Flame physics reaction
     if(isBurning){
       const flamePulse = 1.0 + Math.sin(elapsedTime * 18) * 0.16;
       flameMesh.scale.set(flamePulse, flamePulse * (currentPlanet==='mars'?1.65:currentPlanet==='moon'?1.3:1.1), flamePulse);
-      flameLight.intensity = 4.5 + Math.sin(elapsedTime * 22) * 1.5;
+      flameLight.intensity = 4.2 + Math.sin(elapsedTime * 22) * 1.5;
       flameMat.emissive.setHex(Math.sin(elapsedTime * 4) > 0 ? 0xff4500 : 0xff7700);
       flameMat.color.setHex(Math.sin(elapsedTime * 4) > 0 ? 0xff8a3d : 0xffa500);
     } else {
@@ -3555,16 +3579,16 @@ let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(drawAll,
 
     // Camera Perspective Motion / Smooth Lerp
     if(currentPersp === 'flyby'){
-      const r = 26;
+      const r = 24;
       camera.position.x = Math.sin(elapsedTime * 0.14) * r;
       camera.position.z = Math.cos(elapsedTime * 0.14) * r;
-      camera.position.y = 9 + Math.sin(elapsedTime * 0.1) * 3.5;
-      camera.lookAt(0, 2.2, 0);
+      camera.position.y = 8 + Math.sin(elapsedTime * 0.1) * 3.0;
+      camera.lookAt(0, 1.8, 0);
     } else if(currentPersp === 'free'){
       camera.position.x = Math.sin(freeRotY) * Math.cos(freeRotX) * freeDist;
-      camera.position.y = Math.sin(freeRotX) * freeDist + 2;
+      camera.position.y = Math.sin(freeRotX) * freeDist + 1.8;
       camera.position.z = Math.cos(freeRotY) * Math.cos(freeRotX) * freeDist;
-      camera.lookAt(0, 2.2, 0);
+      camera.lookAt(0, 1.8, 0);
     } else {
       camera.position.lerp(targetPos, 0.06);
       currentLook.lerp(targetLook, 0.06);
@@ -3575,9 +3599,8 @@ let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(drawAll,
   }
 
   animate();
-  console.log('[Planetary 3D] Mars & Jupiter scene running.');
+  console.log('[Planetary 3D] Mars & Jupiter photorealistic engine running.');
 })();
-
 /* ================= NASA FLIGHT AUDIO & SPEECH SYNTHESIZER ================= */
 const FlightAudio = (function(){
   let audioCtx = null;
