@@ -2905,19 +2905,16 @@ let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(drawAll,
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setSize(w, h);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.enabled = false;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05; // Balanced exposure, no blown-out yellow
 
   // --- BALANCED LIGHTING ---
-  // Warm Martian Sun
-  const sunLight = new THREE.DirectionalLight(0xffeedd, 2.6);
+  // Warm Martian Sun (Broad solar illumination across whole terrain)
+  const sunLight = new THREE.DirectionalLight(0xffeedd, 2.5);
   sunLight.position.set(50, 70, 45);
-  sunLight.castShadow = true;
-  sunLight.shadow.mapSize.width = 2048;
-  sunLight.shadow.mapSize.height = 2048;
-  sunLight.shadow.bias = -0.0003;
+  sunLight.castShadow = false;
   scene.add(sunLight);
 
   // Atmospheric Sky Light (Warm ochre sky, dark basalt ground)
@@ -3099,7 +3096,7 @@ let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(drawAll,
   const terrainMesh = new THREE.Mesh(terrainGeo, terrainMat);
   terrainMesh.rotation.x = -Math.PI / 2;
   terrainMesh.position.set(0, 0, 0);
-  terrainMesh.receiveShadow = true;
+  terrainMesh.receiveShadow = false;
   worldGroup.add(terrainMesh);
 
   // --- DETAILED ROCKS & BOULDERS ---
@@ -3268,27 +3265,39 @@ let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(drawAll,
   const starsMesh = new THREE.Points(starGeo, starMat);
   scene.add(starsMesh);
 
-  // Giant Banded Jupiter in the Sky!
-  const jupiterGeo = new THREE.SphereGeometry(20, 48, 48);
+  // --- GLORIOUS CELESTIAL PLANET IN UPPER RIGHT SKY ---
+  const jupiterGeo = new THREE.SphereGeometry(10.5, 48, 48);
   const jupiterMat = new THREE.MeshStandardMaterial({
     map: createJupiterTexture(),
     roughness: 0.65,
     metalness: 0.1
   });
   const jupiterMesh = new THREE.Mesh(jupiterGeo, jupiterMat);
-  jupiterMesh.position.set(-45, 62, -100);
+  jupiterMesh.position.set(7.5, 12.0, -50.0);
   scene.add(jupiterMesh);
 
-  const jupiterAtmGeo = new THREE.SphereGeometry(20.8, 48, 48);
-  const jupiterAtmMat = new THREE.MeshBasicMaterial({ color: 0xffa055, transparent: true, opacity: 0.35, side: THREE.BackSide });
+  const jupiterAtmGeo = new THREE.SphereGeometry(11.2, 48, 48);
+  const jupiterAtmMat = new THREE.MeshBasicMaterial({ color: 0xffa055, transparent: true, opacity: 0.38, side: THREE.BackSide });
   const jupiterAtm = new THREE.Mesh(jupiterAtmGeo, jupiterAtmMat);
   jupiterMesh.add(jupiterAtm);
 
-  // Earth (visible when switching to Moon/Orbit)
-  const earthGeo = new THREE.SphereGeometry(12, 36, 36);
+  // Brilliant Sun Disc with glowing solar corona
+  const sunDiscGeo = new THREE.SphereGeometry(4.6, 32, 32);
+  const sunDiscMat = new THREE.MeshBasicMaterial({ color: 0xfffbee });
+  const sunDisc = new THREE.Mesh(sunDiscGeo, sunDiscMat);
+  sunDisc.position.set(16.0, 18.0, -58.0);
+  scene.add(sunDisc);
+
+  const sunGlowGeo = new THREE.SphereGeometry(8.5, 32, 32);
+  const sunGlowMat = new THREE.MeshBasicMaterial({ color: 0xffd277, transparent: true, opacity: 0.32, side: THREE.BackSide });
+  const sunGlow = new THREE.Mesh(sunGlowGeo, sunGlowMat);
+  sunDisc.add(sunGlow);
+
+  // Blue Marble Earth (shown in Moon/Orbit mode)
+  const earthGeo = new THREE.SphereGeometry(10.5, 36, 36);
   const earthMat = new THREE.MeshStandardMaterial({ color: 0x2196f3, emissive: 0x0d47a1, emissiveIntensity: 0.5, roughness: 0.3 });
   const earthMesh = new THREE.Mesh(earthGeo, earthMat);
-  earthMesh.position.set(70, 75, -95);
+  earthMesh.position.set(7.5, 12.0, -50.0);
   earthMesh.visible = false;
   scene.add(earthMesh);
 
@@ -3391,6 +3400,8 @@ let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(drawAll,
       scene.fog.color.setHex(0x281008);
       scene.fog.density = 0.0016;
       jupiterMesh.visible = true;
+      jupiterMesh.position.set(7.5, 12.0, -50.0);
+      sunDisc.visible = true;
       earthMesh.visible = false;
       flameMesh.scale.set(1, 1.6, 1);
       if(telemLoc) telemLoc.textContent = ar ? 'الموقع: مستعمرة المريخ ألفا (المريخ)' : 'LOCATION: MARTIAN OUTPOST ALPHA (MARS)';
@@ -3424,8 +3435,9 @@ let rt; addEventListener('resize',()=>{ clearTimeout(rt); rt=setTimeout(drawAll,
       scene.fog.color.setHex(0x01030a);
       scene.fog.density = 0.0012;
       jupiterMesh.visible = false;
+      sunDisc.visible = true;
       earthMesh.visible = true;
-      earthMesh.position.set(-55, 75, -95);
+      earthMesh.position.set(7.5, 12.0, -50.0);
       earthMesh.scale.set(1, 1, 1);
       flameMesh.scale.set(1, 1.25, 1);
       if(telemLoc) telemLoc.textContent = ar ? 'الموقع: قاعدة أرتميس القمرية (القمر)' : 'LOCATION: ARTEMIS BASE CAMP (MOON)';
